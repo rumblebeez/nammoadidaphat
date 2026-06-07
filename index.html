@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gõ Mõ Tụng Kinh Online</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #f4f4f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .counter {
+            font-size: 3rem;
+            color: #d9534f;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .mo-container {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .mo-image {
+            width: 250px;
+            height: 250px;
+            object-fit: contain;
+            transition: transform 0.1s ease;
+        }
+
+        .mo-image.active {
+            transform: scale(0.95) rotate(-2deg);
+        }
+
+        .reset-btn {
+            margin-top: 30px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            background-color: #5bc0de;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .reset-btn:hover {
+            background-color: #31b0d5;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Gõ Mõ Tụng Kinh Tịnh Tâm</h1>
+    <div class="counter" id="count">0</div>
+
+    <div class="mo-container" onclick="goMo()">
+        <!-- Sử dụng hình ảnh mõ gỗ tượng trưng -->
+        <svg class="mo-image" id="moImg" viewBox="0 0 100 100" xmlns="http://w3.org">
+            <!-- Thân mõ -->
+            <circle cx="50" cy="50" r="40" fill="#a66a38" />
+            <!-- Viền mõ -->
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#663f1d" stroke-width="3" />
+            <path d="M 30 35 Q 50 20 70 35" fill="none" stroke="#663f1d" stroke-width="4" stroke-linecap="round" />
+            <!-- Khía mõ -->
+            <path d="M 50 15 L 50 85" fill="none" stroke="#663f1d" stroke-width="4" />
+        </svg>
+    </div>
+
+    <button class="reset-btn" onclick="resetCount()">Đặt lại (Reset)</button>
+
+    <!-- Nạp âm thanh gõ mõ từ nguồn miễn phí -->
+    <audio id="sound" src="https://mixkit.co"></audio>
+
+    <script>
+        let counter = 0;
+        const countDisplay = document.getElementById('count');
+        const moImg = document.getElementById('moImg');
+        const sound = document.getElementById('sound');
+
+        function goMo() {
+            // Tăng biến đếm
+            counter++;
+            countDisplay.innerText = counter;
+
+            // Phát lại âm thanh từ đầu (cho phép gõ liên tục)
+            sound.currentTime = 0;
+            sound.play();
+
+            // Hiệu ứng nhấp nháy/nhấn
+            moImg.classList.add('active');
+            setTimeout(() => {
+                moImg.classList.remove('active');
+            }, 100);
+        }
+
+        function resetCount() {
+            counter = 0;
+            countDisplay.innerText = counter;
+        }
+    </script>
+</body>
+</html>
